@@ -83,6 +83,28 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);t
 .contador{text-align:center;color:var(--muted);margin-bottom:12px;font-weight:800}
 .pedido{display:none;width:100%;text-align:center}
 .pedido.mostra{display:block}
+
+.tutorial{max-width:340px;margin:6px auto 30px;background:rgba(10,5,35,.82);border:2px solid rgba(255,77,196,.65);border-radius:22px;padding:16px;box-shadow:0 0 34px rgba(255,77,196,.35),0 18px 40px rgba(0,0,0,.45);text-align:left}
+.tutorial .tt{font-weight:900;text-align:center;margin-bottom:12px;font-size:1rem}
+.tela{background:#12082e;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px;min-height:258px;position:relative;overflow:hidden}
+.passo{display:none;animation:fade .45s ease}
+.passo.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dpack{display:flex;gap:10px}
+.dpack div{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:16px 8px;text-align:center;font-weight:800}
+.dpack .sel{border-color:#ff4dc4;box-shadow:0 0 18px rgba(255,77,196,.55);background:rgba(255,77,196,.16)}
+.dpack b{display:block;font-size:1.25rem;color:#ffd166;margin-top:5px}
+.dbusca{background:#fff;color:#222;border-radius:999px;padding:11px 15px;font-weight:700;margin-bottom:12px}
+.djogo{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border-radius:12px;padding:8px;margin:8px 0;font-weight:700;font-size:.92rem}
+.djogo img{width:74px;height:28px;object-fit:cover;border-radius:6px}
+.djogo span{flex:1}
+.djogo i{font-style:normal;background:#ff4dc4;color:#fff;border-radius:999px;padding:6px 10px;font-size:.78rem}
+.djogo.ok i{background:#22c55e}
+.dwa{background:#22c55e;color:#fff;text-align:center;font-weight:900;border-radius:999px;padding:15px;margin-top:18px;box-shadow:0 0 22px rgba(34,197,94,.5)}
+.dmsg{background:#dcf8c6;color:#17351f;border-radius:14px;padding:13px;font-weight:600;line-height:1.45}
+.legenda{text-align:center;font-weight:900;margin-top:13px;min-height:24px;color:#ffd166}
+.pontos{text-align:center;margin-top:8px;letter-spacing:5px;color:rgba(255,255,255,.35)}
+.pontos b{color:#ff4dc4}
 </style>
 </head>
 <body>
@@ -95,7 +117,13 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);t
 <div class="hero">
 <div class="tag">🎮 Jogos originais de PC · Ativação na tua conta Steam</div>
 <h1>Para de pagar caro<br>em <em>jogo de PC</em></h1>
-<p class="sub">Monta teu pack com jogos originais, recebe a key e ativa direto na tua conta Steam. Sem pirataria, sem conta compartilhada e sem risco pra tua Steam.</p>
+
+<div class="tutorial" aria-label="Tutorial de como comprar">
+<div class="tt">▶️ Vê como é fácil comprar</div>
+<div class="tela" style="padding:0;min-height:430px"><iframe src="https://gamelybrasil.github.io/ACESSO/?demo=1" title="Tutorial Gamely Brasil" style="width:100%;height:430px;border:0;pointer-events:none" loading="lazy"></iframe></div>
+<div class="legenda" id="legendaTutorial">1. Escolhe teu pack</div>
+<div class="pontos" id="pontosTutorial"><b>●</b>●●●</div>
+</div>
 <a class="btn" href="#packs">Ver os packs e preços</a>
 <div class="trust"><span>🔑 Key na tua conta</span><span>🛡️ Garantia de 7 dias</span><span>⚡ Atendimento no WhatsApp</span><span>🔒 Compra segura</span></div>
 </div>
@@ -194,6 +222,31 @@ function render(q){const r=JOGOS.filter(j=>j[0].toLowerCase().includes(q));rende
 function alternar(nome){const i=escolhidos.indexOf(nome);if(i>=0)escolhidos.splice(i,1);else{if(escolhidos.length>=pack){alert('Tu já selecionou '+pack+' jogos. Tira um pra trocar.');return;}escolhidos.push(nome);}filtrar();}
 function atualizar(){document.getElementById('contador').textContent=escolhidos.length+' de '+pack+' jogos selecionados';const p=document.getElementById('pedido');if(escolhidos.length===pack){const preco=pack===3?'R$ 49,90':'R$ 59,90';const msg='Oi! Montei meu pack de '+pack+' jogos por '+preco+' na Gamely Brasil e gostaria desses jogos:\n'+escolhidos.map((j,i)=>(i+1)+'. '+j).join('\n')+'\nQuero efetuar a compra agora.';p.href='https://wa.me/5553981045078?text='+encodeURIComponent(msg);p.classList.add('mostra');}else p.classList.remove('mostra');}
 document.getElementById('seletor').addEventListener('click',e=>{if(e.target.id==='seletor')fecharSeletor();});
+</script>
+
+<script>
+(function(){var passos=document.querySelectorAll('.tutorial .passo');var legendas=['1. Escolhe teu pack','2. Pesquisa o jogo que tu quer','3. Seleciona teus jogos','4. Finaliza no WhatsApp'];var i=0;setInterval(function(){passos[i].classList.remove('on');i=(i+1)%passos.length;passos[i].classList.add('on');document.getElementById('legendaTutorial').textContent=legendas[i];document.getElementById('pontosTutorial').innerHTML=legendas.map(function(_,j){return j===i?'<b>●</b>':'●'}).join('');},2600);})();
+</script>
+
+<script>
+if(new URLSearchParams(location.search).get('demo')==='1'){
+ document.querySelector('.tutorial').style.display='none';
+ var passosDemo=[
+  function(){document.getElementById('packs').scrollIntoView({behavior:'smooth'});},
+  function(){abrirSeletor(3);},
+  function(){var b=document.getElementById('busca');b.value='God of War Ragnar';b.dispatchEvent(new Event('input'));},
+  function(){document.querySelectorAll('.jogo').forEach(function(btn){if(btn.textContent.includes('God of War Ragnar'))btn.click();});var b=document.getElementById('busca');b.value='Black Myth';b.dispatchEvent(new Event('input'));},
+  function(){document.querySelectorAll('.jogo').forEach(function(btn){if(btn.textContent.includes('Black Myth'))btn.click();});var b=document.getElementById('busca');b.value='EA Sports FC';b.dispatchEvent(new Event('input'));},
+  function(){document.querySelectorAll('.jogo').forEach(function(btn){if(btn.textContent.includes('EA Sports FC'))btn.click();});},
+  function(){var f=document.createElement('div');f.innerHTML='🎉 E pronto! É só finalizar a compra e você receberá <b>imediatamente</b> as keys para ativar dentro da tua conta da Steam.';f.style.cssText='position:fixed;left:14px;right:14px;bottom:18px;z-index:10000;background:linear-gradient(135deg,#ff7a18,#ff4dc4);color:#fff;font-weight:800;font-size:1.05rem;line-height:1.4;text-align:center;border-radius:18px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.5)';document.body.appendChild(f);},function(){location.reload();}
+ ];
+
+var dedo=document.createElement('div');dedo.textContent='👆';dedo.style.cssText='position:fixed;z-index:9999;font-size:38px;pointer-events:none;transition:all 1s ease;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6));left:50%;top:60%';document.body.appendChild(dedo);
+function apontar(el){if(!el)return;var r=el.getBoundingClientRect();dedo.style.left=(r.left+r.width/2-14)+'px';dedo.style.top=(r.top+r.height/2-6)+'px';setTimeout(function(){dedo.style.transform='scale(.78)';setTimeout(function(){dedo.style.transform='scale(1)';},220);},950);}
+var apontamentos=[function(){apontar(document.querySelector('#packs .btn'));},function(){apontar(document.getElementById('busca'));},function(){apontar(document.querySelector('.jogo'));},function(){apontar(document.querySelector('.jogo'));},function(){apontar(document.querySelector('.jogo'));},function(){apontar(document.getElementById('pedido'));},function(){}];
+apontamentos.forEach(function(fn,i){setTimeout(fn,1400*(i+1)-1150);});
+ passosDemo.forEach(function(fn,i){setTimeout(fn,1400*(i+1));});
+}
 </script>
 </body>
 </html>
